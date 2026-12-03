@@ -1,0 +1,216 @@
+import type { ArchProject } from '../types/archlab';
+
+export function createInitialDemoProject(): ArchProject {
+  const now = '2026-12-03T12:00:00.000Z';
+
+  const baseRoom = {
+    lengthMm: 6000,
+    widthMm: 4500,
+    ceilingHeightMm: 3000,
+    wallThicknessMm: 280,
+    orientationDeg: 0, // South wall faces true South (180°)
+    wallMaterialId: 'mat_brick_clay',
+    insulationMaterialId: 'mat_insulation_mineral_wool',
+    insulationThicknessMm: 100,
+    roofMaterialId: 'mat_timber_clt',
+    roofThicknessMm: 220,
+    floorMaterialId: 'mat_timber_oak_floor',
+    floorThicknessMm: 200,
+    ceilingMaterialId: 'mat_plaster_lime',
+    wallLayers: [
+      {
+        id: 'layer_int_plaster',
+        name: 'Interior Lime Plaster',
+        materialId: 'mat_plaster_lime',
+        thicknessMm: 20,
+        role: 'finish_int' as const,
+      },
+      {
+        id: 'layer_masonry_core',
+        name: 'Structural Wall Core',
+        materialId: 'mat_brick_clay',
+        thicknessMm: 280,
+        role: 'core' as const,
+      },
+      {
+        id: 'layer_ext_insulation',
+        name: 'Continuous Thermal Insulation',
+        materialId: 'mat_insulation_mineral_wool',
+        thicknessMm: 100,
+        role: 'insulation' as const,
+      },
+    ],
+    windows: [
+      {
+        id: 'win_south_01',
+        name: 'South Aperture W1',
+        wall: 'south' as const,
+        offsetMm: 1400,
+        widthMm: 3200,
+        heightMm: 1600,
+        sillHeightMm: 850,
+        openPercentage: 25,
+        frameThicknessMm: 55,
+        materialId: 'mat_glass_double_lowe',
+        overhangDepthMm: 600,
+        overhangWidthExtensionMm: 250,
+        overhangThicknessMm: 80,
+        overhangHeightOffsetMm: 30,
+        overhangOffsetMm: 0,
+        overhangMaterialId: 'mat_timber_clt',
+      },
+    ],
+    doors: [
+      {
+        id: 'door_north_01',
+        name: 'North Corridor Door D1',
+        wall: 'north' as const,
+        offsetMm: 2400,
+        widthMm: 1000,
+        heightMm: 2150,
+        openPercentage: 30,
+        materialId: 'mat_timber_clt',
+      },
+    ],
+    partitions: [],
+  };
+
+  return {
+    id: 'proj_room_01',
+    name: 'ROOM 01 — Environmental Experiment',
+    description:
+      'Baseline single-zone architectural test chamber (6.0 m × 4.5 m × 3.0 m) with a south-facing glazed aperture, exterior shading overhang, and north corridor cross-ventilation door.',
+    author: 'ARCH/LAB Research Studio',
+    createdAt: now,
+    updatedAt: now,
+    room: baseRoom,
+    solar: {
+      locationName: 'Zurich, Switzerland',
+      latitude: 47.37,
+      longitude: 8.54,
+      timezoneOffsetHours: 1,
+      month: 3,
+      day: 21,
+      hourDecimal: 11.5,
+      showSunPath: true,
+      showRays: true,
+      compareMode: 'none',
+    },
+    wind: {
+      directionDeg: 205, // SSW prevailing breeze entering South window
+      speedMs: 3.2,
+      terrainRoughness: 'suburban',
+      airDensityKgM3: 1.204,
+      dischargeCoeffCd: 0.62,
+      cpMode: 'auto',
+      windwardCp: 0.65,
+      leewardCp: -0.35,
+      showStreamlines: true,
+      showPressureZones: true,
+    },
+    thermal: {
+      externalTempC: 6,
+      internalTempC: 21,
+      groundTempC: 12,
+      includeSolarGain: true,
+      showHeatFlow: true,
+    },
+    daylight: {
+      skyCondition: 'clear',
+      falseColorMode: false,
+      glareThresholdLux: 2500,
+      workplaneHeightMm: 750,
+      obstructionAngleDeg: 10,
+    },
+    acoustics: {
+      sourceXMm: 1800,
+      sourceYMm: 1500,
+      receiverXMm: 4400,
+      receiverYMm: 2900,
+      frequencyHz: 500,
+      sourcePowerDb: 74,
+      showReflections: true,
+    },
+    layers: {
+      dimensions: true,
+      grid: true,
+      compass: true,
+      solarRays: true,
+      airflowVectors: true,
+      thermalOverlay: true,
+      daylightHeatmap: true,
+      acousticRays: true,
+      furnitureRef: true,
+      roofVisible: false,
+      axesHelper: true,
+      wallsVisible: true,
+      windowsVisible: true,
+      doorsVisible: true,
+      partitionsVisible: true,
+      sectionLevels: true,
+      sectionBackground: true,
+    },
+    units: {
+      dimensions: 'mm',
+      temperature: 'C',
+      windSpeed: 'm/s',
+      illuminance: 'lux',
+    },
+    sectionCut: {
+      axis: 'ns',
+      positionPct: 50,
+      enableIn3D: false,
+      flipDirection: false,
+    },
+    elevationSide: 'south',
+    alternatives: [
+      {
+        id: 'alt_baseline',
+        name: 'Scheme A — Baseline South Aperture',
+        description: '3200mm wide Low-E window, 600mm overhang, 100mm mineral wool cavity.',
+        createdAt: now,
+        room: baseRoom,
+        metrics: {
+          solarAltitudeDeg: 64.9,
+          solarExposureKwhM2: 1.42,
+          ventilationAch: 11.4,
+          wallUValue: 0.3,
+          meanDaylightLux: 1180,
+          rt60Sec: 0.89,
+        },
+      },
+      {
+        id: 'alt_deep_overhang',
+        name: 'Scheme B — Deep Shading + Acoustic Ceiling',
+        description: '1200mm brise-soleil overhang, 180mm wood-fiber insulation, perforated acoustic ceiling.',
+        createdAt: now,
+        room: {
+          ...baseRoom,
+          insulationMaterialId: 'mat_insulation_wood_fiber',
+          insulationThicknessMm: 180,
+          ceilingMaterialId: 'mat_acoustic_felt_baffle',
+          wallLayers: baseRoom.wallLayers.map((l) =>
+            l.role === 'insulation'
+              ? { ...l, materialId: 'mat_insulation_wood_fiber', thicknessMm: 180 }
+              : l
+          ),
+          windows: [
+            {
+              ...baseRoom.windows[0],
+              overhangDepthMm: 1200,
+            },
+          ],
+        },
+        metrics: {
+          solarAltitudeDeg: 64.9,
+          solarExposureKwhM2: 0.64,
+          ventilationAch: 11.4,
+          wallUValue: 0.21,
+          meanDaylightLux: 840,
+          rt60Sec: 0.38,
+        },
+      },
+    ],
+    savedDiagrams: [],
+  };
+}

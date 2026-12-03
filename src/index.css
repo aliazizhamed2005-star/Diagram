@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --arch-bg: #F7F7F5;
+  --arch-surface: #FFFFFF;
+  --arch-surface-subtle: #F1F2EF;
+  --arch-text: #17191C;
+  --arch-text-secondary: #777C82;
+  --arch-border: #E3E5E5;
+  --arch-grid: #E8EAE8;
+  --arch-accent: #17191C;
+}
+
+.dark {
+  --arch-bg: #111315;
+  --arch-surface: #181A1D;
+  --arch-surface-subtle: #1F2226;
+  --arch-text: #F0F1F2;
+  --arch-text-secondary: #8E949B;
+  --arch-border: #282C32;
+  --arch-grid: #202328;
+  --arch-accent: #F0F1F2;
+}
+
+@layer base {
+  html, body {
+    background-color: var(--arch-bg);
+    color: var(--arch-text);
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', 'IBM Plex Sans', sans-serif;
+  }
+
+  .font-mono, code, pre {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.arch-grid-bg {
+  background-size: 24px 24px;
+  background-image:
+    linear-gradient(to right, var(--arch-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--arch-grid) 1px, transparent 1px);
+}
+
+/* Precision CAD range slider */
+input[type="range"].arch-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--arch-border);
+  outline: none;
+}
+
+input[type="range"].arch-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--arch-text);
+  border: 1px solid var(--arch-surface);
+  cursor: pointer;
+}
+
+input[type="range"].arch-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--arch-text);
+  border: 1px solid var(--arch-surface);
+  cursor: pointer;
+}
+
+/* Subtle architectural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--arch-border);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

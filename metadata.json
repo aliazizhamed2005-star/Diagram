@@ -1,0 +1,6 @@
+{
+  "name": "ARCH/LAB",
+  "description": "Interactive architectural environmental simulation platform for solar, wind, thermal, daylight, and acoustic experimentation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,266 @@
+import type { DiagramEntry } from '../types/archlab';
+
+export const DIAGRAM_LIBRARY: DiagramEntry[] = [
+  {
+    id: 'diag_solar_penetration',
+    title: 'Seasonal Solar Penetration & Overhang Cutoff',
+    category: 'Solar architecture',
+    shortDescription: 'Shows how summer high-angle sun is blocked by horizontal eaves while winter low-angle sun warms interior mass.',
+    principleSummary: 'Geometric overhang depth d = H / tan(altitude) tunes seasonal solar admission without moving parts.',
+    technicalExplanation:
+      'At mid-latitudes, solar altitude at solar noon varies by roughly 47° between the winter and summer solstices. A calibrated horizontal overhang above a south-facing aperture intercepts high summer rays before they strike the glazing while admitting low winter rays deep onto the interior floor slab.',
+    assumptions: 'Assumes clear-sky direct beam geometry along the window normal plane; excludes reflected ground radiation.',
+    relatedPrinciples: ['Solar shading', 'Passive heating', 'Thermal mass'],
+    suggestedExperiments: [
+      'Set Month to 6 (June) and adjust Overhang Depth until summer floor penetration reaches 0 mm.',
+      'Switch Month to 12 (December) with the same overhang and measure winter floor penetration depth.',
+    ],
+    defaultParams: { month: 6, latitude: 47, windowHeightMm: 1600, overhangDepthMm: 750, hour: 12 },
+    controls: [
+      { key: 'month', label: 'Month', unit: 'mo', min: 1, max: 12, step: 1 },
+      { key: 'latitude', label: 'Latitude', unit: '°N', min: 15, max: 62, step: 1 },
+      { key: 'overhangDepthMm', label: 'Overhang Depth', unit: 'mm', min: 0, max: 1800, step: 50 },
+      { key: 'windowHeightMm', label: 'Window Height', unit: 'mm', min: 600, max: 2400, step: 100 },
+    ],
+    studioModuleTarget: 'solar',
+  },
+  {
+    id: 'diag_cross_ventilation',
+    title: 'Windward–Leeward Cross Ventilation',
+    category: 'Natural ventilation',
+    shortDescription: 'Visualizes pressure differential (ΔCp) driving natural airflow between windward inlets and leeward outlets.',
+    principleSummary: 'Airflow scales with effective orifice area and √ΔP between positive windward and negative leeward facades.',
+    technicalExplanation:
+      'Wind striking a building facade creates a positive pressure stagnation zone (+Cp) on the windward face and negative wake suction (-Cp) on the leeward and side faces. Placing operable openings on opposite pressure zones establishes continuous cross-ventilation through the occupied zone.',
+    assumptions: 'Steady-state Bernoulli orifice flow model; assumes unobstructed interior flow path.',
+    relatedPrinciples: ['Passive cooling', 'Building orientation'],
+    suggestedExperiments: [
+      'Compare airflow velocity when outlet area equals inlet area versus a constricted outlet.',
+      'Rotate wind incidence angle from 0° (normal) to 75° (oblique) and observe ΔP drop.',
+    ],
+    defaultParams: { windSpeedMs: 4.5, windAngleDeg: 15, inletOpenPct: 80, outletOpenPct: 80 },
+    controls: [
+      { key: 'windSpeedMs', label: 'Wind Speed', unit: 'm/s', min: 0.5, max: 12, step: 0.5 },
+      { key: 'windAngleDeg', label: 'Incidence Angle', unit: '°', min: 0, max: 90, step: 5 },
+      { key: 'inletOpenPct', label: 'Inlet Opening', unit: '%', min: 0, max: 100, step: 5 },
+      { key: 'outletOpenPct', label: 'Outlet Opening', unit: '%', min: 0, max: 100, step: 5 },
+    ],
+    studioModuleTarget: 'wind',
+  },
+  {
+    id: 'diag_stack_cooling',
+    title: 'Buoyancy-Driven Stack Passive Cooling',
+    category: 'Passive cooling',
+    shortDescription: 'Demonstrates thermal buoyancy rising from low cool-air inlets to high exhaust clerestories.',
+    principleSummary: 'Stack pressure ΔP = ρ·g·h·(ΔT / T) increases with vertical distance between inlet and exhaust.',
+    technicalExplanation:
+      'Even in zero-wind conditions, warm indoor air rises due to lower density. Providing low-level intake openings and high-level exhaust apertures induces continuous upward displacement ventilation, flushing internal heat loads.',
+    assumptions: 'Uniform interior temperature gradient; ignores wind-assisted pressure effects.',
+    relatedPrinciples: ['Natural ventilation', 'Thermal mass'],
+    suggestedExperiments: [
+      'Increase stack height between inlet and outlet from 1.5 m to 5.0 m.',
+      'Adjust indoor-outdoor temperature delta from 2°C to 10°C.',
+    ],
+    defaultParams: { stackHeightM: 3.4, deltaTempC: 6, outletAreaM2: 1.2 },
+    controls: [
+      { key: 'stackHeightM', label: 'Stack Height', unit: 'm', min: 1.0, max: 7.0, step: 0.2 },
+      { key: 'deltaTempC', label: 'ΔT (In - Out)', unit: '°C', min: 1, max: 14, step: 0.5 },
+      { key: 'outletAreaM2', label: 'Exhaust Area', unit: 'm²', min: 0.2, max: 3.0, step: 0.1 },
+    ],
+    studioModuleTarget: 'wind',
+  },
+  {
+    id: 'diag_direct_gain',
+    title: 'Direct-Gain Passive Solar Heating',
+    category: 'Passive heating',
+    shortDescription: 'Couples equator-facing Low-E glazing with interior high-mass floors to capture and store winter radiation.',
+    principleSummary: 'Shortwave solar radiation enters through glazing, heats high-mass surfaces, and re-radiates as trapped longwave heat.',
+    technicalExplanation:
+      'Glass transmits shortwave solar radiation (0.3–2.5 μm) while remaining largely opaque to longwave thermal infrared (>5 μm) emitted by warmed interior surfaces. Combining high winter solar admission with insulated exterior walls turns a room into a passive thermal collector.',
+    assumptions: 'Clear winter sky conditions; neglects nighttime movable shutter losses.',
+    relatedPrinciples: ['Solar architecture', 'Thermal mass', 'Building envelope'],
+    suggestedExperiments: [
+      'Increase glazing SHGC from 0.35 to 0.78 and inspect net solar heat gain.',
+      'Compare heat retention with 40 mm vs 160 mm exterior insulation.',
+    ],
+    defaultParams: { windowAreaM2: 5.0, shgc: 0.65, insulationMm: 120, outdoorTempC: 4 },
+    controls: [
+      { key: 'windowAreaM2', label: 'South Glazing', unit: 'm²', min: 1, max: 10, step: 0.5 },
+      { key: 'shgc', label: 'Glazing SHGC', unit: '', min: 0.25, max: 0.85, step: 0.05 },
+      { key: 'insulationMm', label: 'Wall Insulation', unit: 'mm', min: 0, max: 240, step: 20 },
+      { key: 'outdoorTempC', label: 'Exterior Temp', unit: '°C', min: -10, max: 18, step: 1 },
+    ],
+    studioModuleTarget: 'thermal',
+  },
+  {
+    id: 'diag_thermal_mass',
+    title: 'Thermal Mass Phase Lag & Amplitude Damping',
+    category: 'Thermal mass',
+    shortDescription: 'Compares diurnal indoor temperature swings in high-mass masonry vs lightweight timber envelopes.',
+    principleSummary: 'High volumetric heat capacity (ρ·c) dampens peak daytime heat waves and shifts thermal peaks by 6–10 hours.',
+    technicalExplanation:
+      'Materials like concrete, stone, and brick absorb thermal energy slowly during afternoon peaks and release it gradually at night when combined with night-flush ventilation. Lightweight structures track exterior temperature fluctuations much more rapidly.',
+    assumptions: 'Sinusoidal 24-hour diurnal exterior temperature cycle (illustrative thermal flywheel model).',
+    relatedPrinciples: ['Passive cooling', 'Building envelope'],
+    suggestedExperiments: [
+      'Increase wall density from 500 kg/m³ (timber) to 2300 kg/m³ (concrete) and observe peak indoor swing shrink.',
+    ],
+    defaultParams: { wallDensity: 2100, wallThicknessMm: 280, outdoorSwingC: 14 },
+    controls: [
+      { key: 'wallDensity', label: 'Wall Density', unit: 'kg/m³', min: 400, max: 2400, step: 100 },
+      { key: 'wallThicknessMm', label: 'Mass Thickness', unit: 'mm', min: 80, max: 450, step: 20 },
+      { key: 'outdoorSwingC', label: 'Diurnal Swing', unit: '°C', min: 4, max: 22, step: 1 },
+    ],
+    studioModuleTarget: 'thermal',
+  },
+  {
+    id: 'diag_orientation_compass',
+    title: 'Solar & Wind Orientation Polar Matrix',
+    category: 'Building orientation',
+    shortDescription: 'Evaluates annual solar exposure vs prevailing breeze alignment as a building rotates 0°–360°.',
+    principleSummary: 'Rotating the long facade off true South increases late-afternoon West solar load while altering windward Cp.',
+    technicalExplanation:
+      'Building orientation is the zero-cost architectural decision governing both solar heat gain and aerodynamic pressure distribution. East and West facades receive low-angle sun that is difficult to shade with horizontal eaves, whereas South facades allow straightforward seasonal control.',
+    assumptions: 'Northern hemisphere mid-latitude solar balance with prevailing SSW wind vector.',
+    relatedPrinciples: ['Solar architecture', 'Natural ventilation'],
+    suggestedExperiments: [
+      'Rotate orientation from 0° (South) to 90° (West) and observe peak afternoon solar exposure jump.',
+    ],
+    defaultParams: { orientationDeg: 0, latitude: 45, windDirDeg: 210 },
+    controls: [
+      { key: 'orientationDeg', label: 'Room Rotation', unit: '°', min: 0, max: 355, step: 5 },
+      { key: 'latitude', label: 'Latitude', unit: '°N', min: 20, max: 60, step: 1 },
+      { key: 'windDirDeg', label: 'Wind Azimuth', unit: '°', min: 0, max: 355, step: 15 },
+    ],
+    studioModuleTarget: 'solar',
+  },
+  {
+    id: 'diag_louver_shading',
+    title: 'Exterior Brise-Soleil & Louver Geometry',
+    category: 'Solar shading',
+    shortDescription: 'Calculates cutoff angle and diffuse daylight retention across horizontal overhangs and spaced louvers.',
+    principleSummary: 'Multi-blade exterior louvers achieve identical cutoff angles with shallower projection and higher sky view.',
+    technicalExplanation:
+      'Exterior shading intercepts solar radiation before it crosses the glazing plane, preventing greenhouse heat buildup. Adjusting blade spacing and tilt angle allows designers to block direct beam sun while preserving indirect sky daylight.',
+    assumptions: 'Specular beam blocking geometry; diffuse transmittance approximated from geometric openness.',
+    relatedPrinciples: ['Solar architecture', 'Daylight'],
+    suggestedExperiments: [
+      'Vary blade tilt from 0° to 45° at 45° solar altitude to locate full beam cutoff.',
+    ],
+    defaultParams: { solarAltitudeDeg: 50, louverAngleDeg: 20, bladeDepthMm: 220, spacingMm: 180 },
+    controls: [
+      { key: 'solarAltitudeDeg', label: 'Solar Altitude', unit: '°', min: 15, max: 80, step: 5 },
+      { key: 'louverAngleDeg', label: 'Louver Tilt', unit: '°', min: 0, max: 60, step: 5 },
+      { key: 'bladeDepthMm', label: 'Blade Depth', unit: 'mm', min: 80, max: 400, step: 20 },
+      { key: 'spacingMm', label: 'Blade Spacing', unit: 'mm', min: 80, max: 350, step: 20 },
+    ],
+    studioModuleTarget: 'solar',
+  },
+  {
+    id: 'diag_daylight_depth',
+    title: 'Daylight Penetration & Head-Height Rule',
+    category: 'Daylight',
+    shortDescription: 'Relates window head height and surface reflectance to useful daylight depth across a room section.',
+    principleSummary: 'Effective sidelighting depth typically extends 2.0–2.5× the window head height above the workplane.',
+    technicalExplanation:
+      'Raising the window head height increases the solid angle of sky visible from deep inside the floor plate, while high-reflectance ceilings bounce incoming light deeper into the room. Low-reflectance walls absorb early bounces and steepen illuminance decay.',
+    assumptions: 'CIE overcast/clear split-flux section decay approximation.',
+    relatedPrinciples: ['Solar shading', 'Building envelope'],
+    suggestedExperiments: [
+      'Raise head height from 2100 mm to 2850 mm and observe back-of-room lux rise.',
+    ],
+    defaultParams: { headHeightMm: 2450, roomDepthMm: 6000, ceilingReflectancePct: 78 },
+    controls: [
+      { key: 'headHeightMm', label: 'Head Height', unit: 'mm', min: 1800, max: 3200, step: 50 },
+      { key: 'roomDepthMm', label: 'Room Depth', unit: 'mm', min: 3000, max: 9000, step: 250 },
+      { key: 'ceilingReflectancePct', label: 'Ceiling Refl.', unit: '%', min: 20, max: 90, step: 5 },
+    ],
+    studioModuleTarget: 'daylight',
+  },
+  {
+    id: 'diag_acoustic_rt60',
+    title: 'Specular Reflections & Sabine RT60 Decay',
+    category: 'Acoustics',
+    shortDescription: 'Traces first-order sound ray reflections and reverberation decay time across surface absorptions.',
+    principleSummary: 'RT60 = 0.161·V / Σ(S·α): adding porous ceiling absorption halves reverberation time without altering geometry.',
+    technicalExplanation:
+      'Hard parallel masonry and glass surfaces reflect sound waves repeatedly, elongating reverberation time and muddying speech intelligibility. Strategic placement of high-NRC ceiling or wall absorbers dissipates acoustic energy across mid-to-high frequencies.',
+    assumptions: 'Diffuse sound field Sabine equation and 1st-order geometric ray reflection.',
+    relatedPrinciples: ['Building envelope'],
+    suggestedExperiments: [
+      'Raise ceiling absorption α from 0.04 (concrete) to 0.78 (acoustic baffle) and check RT60.',
+    ],
+    defaultParams: { roomVolumeM3: 81, ceilingAlpha: 0.12, wallAlpha: 0.05 },
+    controls: [
+      { key: 'roomVolumeM3', label: 'Room Volume', unit: 'm³', min: 30, max: 240, step: 10 },
+      { key: 'ceilingAlpha', label: 'Ceiling α (500Hz)', unit: '', min: 0.02, max: 0.90, step: 0.04 },
+      { key: 'wallAlpha', label: 'Wall α (500Hz)', unit: '', min: 0.02, max: 0.70, step: 0.04 },
+    ],
+    studioModuleTarget: 'acoustics',
+  },
+  {
+    id: 'diag_envelope_gradient',
+    title: 'Multi-Layer Envelope Thermal Gradient',
+    category: 'Building envelope',
+    shortDescription: 'Plots steady-state temperature drop across interior film, masonry core, insulation, and exterior air.',
+    principleSummary: 'Insulating layers with low conductivity (λ ≈ 0.036 W/m·K) carry the steepest temperature drop.',
+    technicalExplanation:
+      'A wall assembly acts as thermal resistances in series. Placing continuous low-conductivity insulation on the exterior of a high-mass wall keeps the structural core close to indoor temperature, eliminating interior surface condensation and maximizing thermal stability.',
+    assumptions: 'Steady-state 1D Fourier conduction (EN ISO 6946 film resistances).',
+    relatedPrinciples: ['Thermal mass', 'Passive heating'],
+    suggestedExperiments: [
+      'Increase mineral wool thickness from 0 mm to 180 mm and inspect interior wall surface temperature.',
+    ],
+    defaultParams: { outdoorTempC: 0, indoorTempC: 21, insulationMm: 100, wallConductivity: 0.72 },
+    controls: [
+      { key: 'outdoorTempC', label: 'Exterior Temp', unit: '°C', min: -15, max: 35, step: 1 },
+      { key: 'insulationMm', label: 'Insulation', unit: 'mm', min: 0, max: 240, step: 20 },
+      { key: 'wallConductivity', label: 'Core λ', unit: 'W/mK', min: 0.12, max: 1.8, step: 0.1 },
+    ],
+    studioModuleTarget: 'thermal',
+  },
+  {
+    id: 'diag_rainwater_harvest',
+    title: 'Roof Catchment & Bioswale Retention Balance',
+    category: 'Water management',
+    shortDescription: 'Models roof runoff volume, cistern storage buffering, and site infiltration capacity during rainfall events.',
+    principleSummary: 'Runoff volume V = A_roof · P_rain · C_runoff determines cistern sizing and overflow bioswale load.',
+    technicalExplanation:
+      'Impervious roof surfaces convert up to 90% of incident rainfall into rapid runoff. Pairing pitched or flat catchment roofs with calibrated retention cisterns and vegetated bioswales reduces peak stormwater surge and provides non-potable water autonomy.',
+    assumptions: 'Rational runoff coefficient model (C=0.90 metal/membrane roof, C=0.45 green roof).',
+    relatedPrinciples: ['Sustainable architecture', 'Building envelope'],
+    suggestedExperiments: [
+      'Compare peak overflow between a 90% runoff conventional roof and a 45% retention green roof.',
+    ],
+    defaultParams: { roofAreaM2: 65, rainfallMm: 45, runoffCoeff: 0.85, cisternLiters: 2500 },
+    controls: [
+      { key: 'roofAreaM2', label: 'Roof Area', unit: 'm²', min: 20, max: 200, step: 5 },
+      { key: 'rainfallMm', label: 'Storm Depth', unit: 'mm', min: 10, max: 120, step: 5 },
+      { key: 'runoffCoeff', label: 'Runoff Coeff C', unit: '', min: 0.35, max: 0.95, step: 0.05 },
+      { key: 'cisternLiters', label: 'Cistern Capacity', unit: 'L', min: 500, max: 6000, step: 250 },
+    ],
+    studioModuleTarget: 'model',
+  },
+  {
+    id: 'diag_bioclimatic_balance',
+    title: 'Bioclimatic Passive Energy Balance',
+    category: 'Sustainable architecture',
+    shortDescription: 'Integrates envelope heat loss, solar gain, ventilation cooling, and daylight autonomy into one energy balance.',
+    principleSummary: 'Passive performance requires tuning WWR, U-value, shading, and air exchange together rather than in isolation.',
+    technicalExplanation:
+      'Increasing window area raises daylight autonomy and winter solar gain, but simultaneously increases conductive heat loss and summer overheating risk. Sustainable architectural design resolves these competing vectors simultaneously.',
+    assumptions: 'Normalized single-zone steady-state energy balance indicator.',
+    relatedPrinciples: ['Solar architecture', 'Building envelope', 'Daylight'],
+    suggestedExperiments: [
+      'Balance Window-to-Wall Ratio between 15% and 55% to minimize combined heating and cooling load.',
+    ],
+    defaultParams: { wwrPct: 30, uValue: 0.32, overhangMm: 700, ach: 4.5 },
+    controls: [
+      { key: 'wwrPct', label: 'Window-Wall Ratio', unit: '%', min: 10, max: 70, step: 5 },
+      { key: 'uValue', label: 'Wall U-Value', unit: 'W/m²K', min: 0.15, max: 1.5, step: 0.05 },
+      { key: 'overhangMm', label: 'Shading Depth', unit: 'mm', min: 0, max: 1500, step: 100 },
+      { key: 'ach', label: 'Ventilation', unit: 'ACH', min: 0.5, max: 12, step: 0.5 },
+    ],
+    studioModuleTarget: 'thermal',
+  },
+];
